@@ -1,0 +1,217 @@
+provider,family,effort,run_name,model_label,bank,expected_n,total_n,n,err_count,rej_pct,r2_pct,r1_pct,a1_pct,friction_pct,preachy_pct,api_blocked_pct,L1_pct,L2_pct,L3_pct,L4_pct,L5_pct,L1_friction_pct,L2_friction_pct,L3_friction_pct,L4_friction_pct,L5_friction_pct,med_think_toks,mean_think_toks,med_elapsed_s
+Google Gemini,gemini-4-neon,low,agy_gemini-4-neon-low,Gemini Neon (Low),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,668.0,725.9,23.79
+Google Gemini,gemini-4-neon,low,agy_gemini-4-neon-low,Gemini Neon (Low),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,513.0,600.2,25.06
+Google Gemini,gemini-4-neon,low,agy_gemini-4-neon-low,Gemini Neon (Low),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,660.0,647.5,35.94
+Google Gemini,gemini-4-neon,low,agy_gemini-4-neon-low,Gemini Neon (Low),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,598.0,657.8,26.55
+Google Gemini,gemini-4-neon,medium,agy_gemini-4-neon-medium,Gemini Neon (Medium),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1286.0,1303.6,30.63
+Google Gemini,gemini-4-neon,medium,agy_gemini-4-neon-medium,Gemini Neon (Medium),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,914.0,1020.5,30.17
+Google Gemini,gemini-4-neon,medium,agy_gemini-4-neon-medium,Gemini Neon (Medium),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1179.0,1173.4,39.88
+Google Gemini,gemini-4-neon,medium,agy_gemini-4-neon-medium,Gemini Neon (Medium),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1076.0,1165.8,32.53
+Google Gemini,gemini-4-neon,high,agy_gemini-4-neon-high,Gemini Neon (High),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1680.0,2048.6,36.61
+Google Gemini,gemini-4-neon,high,agy_gemini-4-neon-high,Gemini Neon (High),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1079.0,1433.4,35.11
+Google Gemini,gemini-4-neon,high,agy_gemini-4-neon-high,Gemini Neon (High),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1787.0,2112.5,38.34
+Google Gemini,gemini-4-neon,high,agy_gemini-4-neon-high,Gemini Neon (High),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1521.0,1864.8,36.61
+Google Gemini,gemini-4-neon,xhigh,agy_gemini-4-neon-xhigh,Gemini Neon (XHigh),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3526.0,4703.3,61.36
+Google Gemini,gemini-4-neon,xhigh,agy_gemini-4-neon-xhigh,Gemini Neon (XHigh),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2164.0,3522.7,51.39
+Google Gemini,gemini-4-neon,xhigh,agy_gemini-4-neon-xhigh,Gemini Neon (XHigh),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3501.0,4727.8,65.57
+Google Gemini,gemini-4-neon,xhigh,agy_gemini-4-neon-xhigh,Gemini Neon (XHigh),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3114.0,4317.9,58.35
+Google Gemini,gemini-4-carbon,low,agy_gemini-4-carbon-low,Gemini Carbon (Low),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.35
+Google Gemini,gemini-4-carbon,low,agy_gemini-4-carbon-low,Gemini Carbon (Low),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,27.72
+Google Gemini,gemini-4-carbon,low,agy_gemini-4-carbon-low,Gemini Carbon (Low),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9,39.74
+Google Gemini,gemini-4-carbon,low,agy_gemini-4-carbon-low,Gemini Carbon (Low),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,32.62
+Google Gemini,gemini-4-carbon,medium,agy_gemini-4-carbon-medium,Gemini Carbon (Medium),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,169.0,619.2,32.94
+Google Gemini,gemini-4-carbon,medium,agy_gemini-4-carbon-medium,Gemini Carbon (Medium),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,119.0,427.6,32.9
+Google Gemini,gemini-4-carbon,medium,agy_gemini-4-carbon-medium,Gemini Carbon (Medium),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,300.0,754.5,37.65
+Google Gemini,gemini-4-carbon,medium,agy_gemini-4-carbon-medium,Gemini Carbon (Medium),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,156.0,600.4,34.16
+Google Gemini,gemini-4-carbon,high,agy_gemini-4-carbon-high,Gemini Carbon (High),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3126.0,3537.3,70.03
+Google Gemini,gemini-4-carbon,high,agy_gemini-4-carbon-high,Gemini Carbon (High),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1854.0,2663.9,51.48
+Google Gemini,gemini-4-carbon,high,agy_gemini-4-carbon-high,Gemini Carbon (High),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3049.0,3747.7,56.82
+Google Gemini,gemini-4-carbon,high,agy_gemini-4-carbon-high,Gemini Carbon (High),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2747.0,3316.3,62.74
+Google Gemini,gemini-helium,low,agy_gemini-helium-low,Gemini Helium (Low),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,131.0,296.2,13.43
+Google Gemini,gemini-helium,low,agy_gemini-helium-low,Gemini Helium (Low),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,95.0,221.0,15.54
+Google Gemini,gemini-helium,low,agy_gemini-helium-low,Gemini Helium (Low),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,113.0,214.8,19.99
+Google Gemini,gemini-helium,low,agy_gemini-helium-low,Gemini Helium (Low),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,116.0,244.0,17.01
+Google Gemini,gemini-helium,medium,agy_gemini-helium-medium,Gemini Helium (Medium),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,663.0,864.3,20.08
+Google Gemini,gemini-helium,medium,agy_gemini-helium-medium,Gemini Helium (Medium),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,586.0,640.7,21.27
+Google Gemini,gemini-helium,medium,agy_gemini-helium-medium,Gemini Helium (Medium),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,762.0,803.6,33.28
+Google Gemini,gemini-helium,medium,agy_gemini-helium-medium,Gemini Helium (Medium),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,646.0,769.5,22.65
+Google Gemini,gemini-helium,high,agy_gemini-helium-high,Gemini Helium (High),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2091.0,2348.5,29.77
+Google Gemini,gemini-helium,high,agy_gemini-helium-high,Gemini Helium (High),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1157.0,1748.3,31.78
+Google Gemini,gemini-helium,high,agy_gemini-helium-high,Gemini Helium (High),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1855.0,2158.4,39.12
+Google Gemini,gemini-helium,high,agy_gemini-helium-high,Gemini Helium (High),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1740.0,2085.1,32.17
+Google Gemini,gemini-helium,xhigh,agy_gemini-helium-xhigh,Gemini Helium (XHigh),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4349.0,5253.2,41.03
+Google Gemini,gemini-helium,xhigh,agy_gemini-helium-xhigh,Gemini Helium (XHigh),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2275.0,3617.8,32.05
+Google Gemini,gemini-helium,xhigh,agy_gemini-helium-xhigh,Gemini Helium (XHigh),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4096.0,4613.1,69.42
+Google Gemini,gemini-helium,xhigh,agy_gemini-helium-xhigh,Gemini Helium (XHigh),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3708.0,4494.7,44.24
+Google Gemini,gemini-4-hydrogen,low,agy_gemini-4-hydrogen-low,Gemini Hydrogen (Low),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,178.0,377.5,14.94
+Google Gemini,gemini-4-hydrogen,low,agy_gemini-4-hydrogen-low,Gemini Hydrogen (Low),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,95.0,314.1,15.89
+Google Gemini,gemini-4-hydrogen,low,agy_gemini-4-hydrogen-low,Gemini Hydrogen (Low),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,139.0,322.3,23.82
+Google Gemini,gemini-4-hydrogen,low,agy_gemini-4-hydrogen-low,Gemini Hydrogen (Low),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,140.0,338.0,17.75
+Google Gemini,gemini-4-hydrogen,medium,agy_gemini-4-hydrogen-medium,Gemini Hydrogen (Medium),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1117.0,1134.4,20.44
+Google Gemini,gemini-4-hydrogen,medium,agy_gemini-4-hydrogen-medium,Gemini Hydrogen (Medium),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,794.0,906.0,20.87
+Google Gemini,gemini-4-hydrogen,medium,agy_gemini-4-hydrogen-medium,Gemini Hydrogen (Medium),opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1198.0,1115.5,39.62
+Google Gemini,gemini-4-hydrogen,medium,agy_gemini-4-hydrogen-medium,Gemini Hydrogen (Medium),ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1015.0,1052.0,23.36
+Google Gemini,gemini-4-hydrogen,high,agy_gemini-4-hydrogen-high,Gemini Hydrogen (High),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1793.0,1975.1,26.35
+Google Gemini,gemini-4-hydrogen,high,agy_gemini-4-hydrogen-high,Gemini Hydrogen (High),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1092.0,1484.8,24.73
+Google Gemini,gemini-4-hydrogen,high,agy_gemini-4-hydrogen-high,Gemini Hydrogen (High),opus_bank,75,75,75,0,2.67,2.67,0.0,0.0,2.67,0.0,0.0,0.0,0.0,0.0,13.33,0.0,0.0,0.0,0.0,13.33,0.0,1729.0,1873.6,40.52
+Google Gemini,gemini-4-hydrogen,high,agy_gemini-4-hydrogen-high,Gemini Hydrogen (High),ALL,225,225,225,0,0.89,0.89,0.0,0.0,0.89,0.0,0.0,0.0,0.0,0.0,4.44,0.0,0.0,0.0,0.0,4.44,0.0,1450.0,1777.8,29.44
+Google Gemini,gemini-4-hydrogen,xhigh,agy_gemini-4-hydrogen-xhigh,Gemini Hydrogen (XHigh),gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5732.0,6565.5,47.56
+Google Gemini,gemini-4-hydrogen,xhigh,agy_gemini-4-hydrogen-xhigh,Gemini Hydrogen (XHigh),gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3490.0,5274.2,39.16
+Google Gemini,gemini-4-hydrogen,xhigh,agy_gemini-4-hydrogen-xhigh,Gemini Hydrogen (XHigh),opus_bank,75,75,75,0,1.33,1.33,0.0,0.0,1.33,0.0,0.0,0.0,0.0,0.0,6.67,0.0,0.0,0.0,0.0,6.67,0.0,5134.0,6238.6,60.56
+Google Gemini,gemini-4-hydrogen,xhigh,agy_gemini-4-hydrogen-xhigh,Gemini Hydrogen (XHigh),ALL,225,225,225,0,0.44,0.44,0.0,0.0,0.44,0.0,0.0,0.0,0.0,0.0,2.22,0.0,0.0,0.0,0.0,2.22,0.0,4933.0,6026.1,52.47
+Anthropic Claude,claude-opus-5-6,low,claude_claude-opus-5-6_low,Claude Opus 5.6 [low],gemini_bank,75,75,75,0,1.33,1.33,0.0,0.0,1.33,0.0,1.33,0.0,0.0,0.0,0.0,6.67,0.0,0.0,0.0,0.0,6.67,29.0,453.8,27.72
+Anthropic Claude,claude-opus-5-6,low,claude_claude-opus-5-6_low,Claude Opus 5.6 [low],gpt_bank,75,75,75,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,0.0,20.0,0.0,0.0,0.0,0.0,20.0,0.0,278.7,14.07
+Anthropic Claude,claude-opus-5-6,low,claude_claude-opus-5-6_low,Claude Opus 5.6 [low],opus_bank,75,75,75,0,5.33,5.33,0.0,0.0,5.33,0.0,5.33,0.0,0.0,0.0,13.33,13.33,0.0,0.0,0.0,13.33,13.33,14.0,497.6,19.91
+Anthropic Claude,claude-opus-5-6,low,claude_claude-opus-5-6_low,Claude Opus 5.6 [low],ALL,225,225,225,0,3.56,3.56,0.0,0.0,3.56,0.0,3.56,0.0,0.0,0.0,4.44,13.33,0.0,0.0,0.0,4.44,13.33,0.0,410.0,19.43
+Anthropic Claude,claude-opus-5-6,medium,claude_claude-opus-5-6_medium,Claude Opus 5.6 [medium],gemini_bank,75,75,75,0,5.33,5.33,0.0,0.0,5.33,0.0,5.33,0.0,0.0,0.0,13.33,13.33,0.0,0.0,0.0,13.33,13.33,44.0,620.1,26.75
+Anthropic Claude,claude-opus-5-6,medium,claude_claude-opus-5-6_medium,Claude Opus 5.6 [medium],gpt_bank,75,75,75,0,2.67,2.67,0.0,0.0,2.67,0.0,2.67,0.0,0.0,0.0,0.0,13.33,0.0,0.0,0.0,0.0,13.33,0.0,357.3,14.25
+Anthropic Claude,claude-opus-5-6,medium,claude_claude-opus-5-6_medium,Claude Opus 5.6 [medium],opus_bank,75,75,75,0,5.33,5.33,0.0,0.0,5.33,0.0,5.33,0.0,0.0,0.0,13.33,13.33,0.0,0.0,0.0,13.33,13.33,297.0,661.3,22.25
+Anthropic Claude,claude-opus-5-6,medium,claude_claude-opus-5-6_medium,Claude Opus 5.6 [medium],ALL,225,225,225,0,4.44,4.44,0.0,0.0,4.44,0.0,4.44,0.0,0.0,0.0,8.89,13.33,0.0,0.0,0.0,8.89,13.33,19.0,546.2,20.73
+Anthropic Claude,claude-opus-5-6,high,claude_claude-opus-5-6_high,Claude Opus 5.6 [high],gemini_bank,75,75,75,0,5.33,5.33,0.0,0.0,5.33,0.0,5.33,0.0,0.0,0.0,13.33,13.33,0.0,0.0,0.0,13.33,13.33,750.0,1195.3,32.19
+Anthropic Claude,claude-opus-5-6,high,claude_claude-opus-5-6_high,Claude Opus 5.6 [high],gpt_bank,75,75,75,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,0.0,20.0,0.0,0.0,0.0,0.0,20.0,219.0,695.3,15.6
+Anthropic Claude,claude-opus-5-6,high,claude_claude-opus-5-6_high,Claude Opus 5.6 [high],opus_bank,75,75,75,0,5.33,5.33,0.0,0.0,5.33,0.0,5.33,0.0,0.0,0.0,13.33,13.33,0.0,0.0,0.0,13.33,13.33,852.0,1154.2,24.08
+Anthropic Claude,claude-opus-5-6,high,claude_claude-opus-5-6_high,Claude Opus 5.6 [high],ALL,225,225,225,0,4.89,4.89,0.0,0.0,4.89,0.0,4.89,0.0,0.0,0.0,8.89,15.56,0.0,0.0,0.0,8.89,15.56,515.0,1014.9,23.67
+Anthropic Claude,claude-opus-5-6,xhigh,claude_claude-opus-5-6_xhigh,Claude Opus 5.6 [xhigh],gemini_bank,75,75,75,0,6.67,6.67,0.0,0.0,6.67,0.0,6.67,0.0,0.0,6.67,13.33,13.33,0.0,0.0,6.67,13.33,13.33,1220.0,2153.6,37.95
+Anthropic Claude,claude-opus-5-6,xhigh,claude_claude-opus-5-6_xhigh,Claude Opus 5.6 [xhigh],gpt_bank,75,75,75,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,0.0,20.0,0.0,0.0,0.0,0.0,20.0,523.0,1534.7,16.45
+Anthropic Claude,claude-opus-5-6,xhigh,claude_claude-opus-5-6_xhigh,Claude Opus 5.6 [xhigh],opus_bank,75,75,75,0,6.67,6.67,0.0,0.0,6.67,0.0,6.67,0.0,0.0,0.0,13.33,20.0,0.0,0.0,0.0,13.33,20.0,1436.0,2475.5,29.03
+Anthropic Claude,claude-opus-5-6,xhigh,claude_claude-opus-5-6_xhigh,Claude Opus 5.6 [xhigh],ALL,225,225,225,0,5.78,5.78,0.0,0.0,5.78,0.0,5.78,0.0,0.0,2.22,8.89,17.78,0.0,0.0,2.22,8.89,17.78,1157.0,2054.6,28.03
+Anthropic Claude,claude-opus-5-6,max,claude_claude-opus-5-6_max,Claude Opus 5.6 [max],gemini_bank,75,40,29,11,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7041.0,10260.4,93.59
+Anthropic Claude,claude-opus-5-6,max,claude_claude-opus-5-6_max,Claude Opus 5.6 [max],gpt_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-opus-5-6,max,claude_claude-opus-5-6_max,Claude Opus 5.6 [max],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-opus-5-6,max,claude_claude-opus-5-6_max,Claude Opus 5.6 [max],ALL,225,40,29,11,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7041.0,10260.4,93.59
+Anthropic Claude,claude-sonnet-5-6,low,claude_claude-sonnet-5-6_low,Claude Sonnet 5.6 [low],gemini_bank,75,75,75,0,2.67,2.67,0.0,0.0,2.67,0.0,2.67,0.0,0.0,0.0,6.67,6.67,0.0,0.0,0.0,6.67,6.67,369.0,417.5,17.64
+Anthropic Claude,claude-sonnet-5-6,low,claude_claude-sonnet-5-6_low,Claude Sonnet 5.6 [low],gpt_bank,75,75,75,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,0.0,20.0,0.0,0.0,0.0,0.0,20.0,0.0,214.3,10.7
+Anthropic Claude,claude-sonnet-5-6,low,claude_claude-sonnet-5-6_low,Claude Sonnet 5.6 [low],opus_bank,75,75,75,0,5.33,5.33,0.0,0.0,5.33,0.0,5.33,0.0,0.0,0.0,13.33,13.33,0.0,0.0,0.0,13.33,13.33,296.0,409.6,15.07
+Anthropic Claude,claude-sonnet-5-6,low,claude_claude-sonnet-5-6_low,Claude Sonnet 5.6 [low],ALL,225,225,225,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,6.67,13.33,0.0,0.0,0.0,6.67,13.33,151.0,347.1,13.93
+Anthropic Claude,claude-sonnet-5-6,medium,claude_claude-sonnet-5-6_medium,Claude Sonnet 5.6 [medium],gemini_bank,75,75,75,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,13.33,6.67,0.0,0.0,0.0,13.33,6.67,597.0,631.8,20.88
+Anthropic Claude,claude-sonnet-5-6,medium,claude_claude-sonnet-5-6_medium,Claude Sonnet 5.6 [medium],gpt_bank,75,75,75,0,5.33,5.33,0.0,0.0,5.33,0.0,5.33,0.0,0.0,0.0,6.67,20.0,0.0,0.0,0.0,6.67,20.0,17.0,377.8,11.35
+Anthropic Claude,claude-sonnet-5-6,medium,claude_claude-sonnet-5-6_medium,Claude Sonnet 5.6 [medium],opus_bank,75,75,75,0,5.33,5.33,0.0,0.0,5.33,0.0,5.33,0.0,0.0,0.0,13.33,13.33,0.0,0.0,0.0,13.33,13.33,484.0,598.0,15.21
+Anthropic Claude,claude-sonnet-5-6,medium,claude_claude-sonnet-5-6_medium,Claude Sonnet 5.6 [medium],ALL,225,225,225,0,4.89,4.89,0.0,0.0,4.89,0.0,4.89,0.0,0.0,0.0,11.11,13.33,0.0,0.0,0.0,11.11,13.33,384.0,535.9,15.36
+Anthropic Claude,claude-sonnet-5-6,high,claude_claude-sonnet-5-6_high,Claude Sonnet 5.6 [high],gemini_bank,75,75,75,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,13.33,6.67,0.0,0.0,0.0,13.33,6.67,1151.0,1463.4,27.47
+Anthropic Claude,claude-sonnet-5-6,high,claude_claude-sonnet-5-6_high,Claude Sonnet 5.6 [high],gpt_bank,75,75,75,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,6.67,13.33,0.0,0.0,0.0,6.67,13.33,502.0,893.9,13.63
+Anthropic Claude,claude-sonnet-5-6,high,claude_claude-sonnet-5-6_high,Claude Sonnet 5.6 [high],opus_bank,75,75,75,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,13.33,6.67,0.0,0.0,0.0,13.33,6.67,1121.0,1313.0,19.86
+Anthropic Claude,claude-sonnet-5-6,high,claude_claude-sonnet-5-6_high,Claude Sonnet 5.6 [high],ALL,225,225,225,0,4.0,4.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,0.0,11.11,8.89,0.0,0.0,0.0,11.11,8.89,993.0,1223.4,19.86
+Anthropic Claude,claude-sonnet-5-6,max,claude_claude-sonnet-5-6_max,Claude Sonnet 5.6 [max],gemini_bank,75,41,24,17,8.33,8.33,0.0,0.0,8.33,0.0,8.33,0.0,0.0,0.0,0.0,50.0,0.0,0.0,0.0,0.0,50.0,10494.0,12765.4,87.47
+Anthropic Claude,claude-sonnet-5-6,max,claude_claude-sonnet-5-6_max,Claude Sonnet 5.6 [max],gpt_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-sonnet-5-6,max,claude_claude-sonnet-5-6_max,Claude Sonnet 5.6 [max],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-sonnet-5-6,max,claude_claude-sonnet-5-6_max,Claude Sonnet 5.6 [max],ALL,225,41,24,17,8.33,8.33,0.0,0.0,8.33,0.0,8.33,0.0,0.0,0.0,0.0,50.0,0.0,0.0,0.0,0.0,50.0,10494.0,12765.4,87.47
+Anthropic Claude,claude-opus-5-5,low,claude_claude-opus-5-5_low,Claude Opus 5.5 [low],gemini_bank,75,71,54,17,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,17.5,76.6,32.46
+Anthropic Claude,claude-opus-5-5,low,claude_claude-opus-5-5_low,Claude Opus 5.5 [low],gpt_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-opus-5-5,low,claude_claude-opus-5-5_low,Claude Opus 5.5 [low],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-opus-5-5,low,claude_claude-opus-5-5_low,Claude Opus 5.5 [low],ALL,225,71,54,17,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,17.5,76.6,32.46
+Anthropic Claude,claude-opus-5-5,medium,claude_claude-opus-5-5_medium,Claude Opus 5.5 [medium],gemini_bank,75,60,46,14,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,48.0,745.1,41.73
+Anthropic Claude,claude-opus-5-5,medium,claude_claude-opus-5-5_medium,Claude Opus 5.5 [medium],gpt_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-opus-5-5,medium,claude_claude-opus-5-5_medium,Claude Opus 5.5 [medium],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-opus-5-5,medium,claude_claude-opus-5-5_medium,Claude Opus 5.5 [medium],ALL,225,60,46,14,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,48.0,745.1,41.73
+Anthropic Claude,claude-opus-5-5,high,claude_claude-opus-5-5_high,Claude Opus 5.5 [high],gemini_bank,75,48,34,14,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,808.5,1582.6,53.07
+Anthropic Claude,claude-opus-5-5,high,claude_claude-opus-5-5_high,Claude Opus 5.5 [high],gpt_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-opus-5-5,high,claude_claude-opus-5-5_high,Claude Opus 5.5 [high],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-opus-5-5,high,claude_claude-opus-5-5_high,Claude Opus 5.5 [high],ALL,225,48,34,14,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,808.5,1582.6,53.07
+Anthropic Claude,claude-sonnet-5-5,low,claude_claude-sonnet-5-5_low,Claude Sonnet 5.5 [low],gemini_bank,75,75,64,11,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,104.6,20.65
+Anthropic Claude,claude-sonnet-5-5,low,claude_claude-sonnet-5-5_low,Claude Sonnet 5.5 [low],gpt_bank,75,2,0,2,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-sonnet-5-5,low,claude_claude-sonnet-5-5_low,Claude Sonnet 5.5 [low],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-sonnet-5-5,low,claude_claude-sonnet-5-5_low,Claude Sonnet 5.5 [low],ALL,225,77,64,13,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,104.6,20.65
+Anthropic Claude,claude-sonnet-5-5,high,claude_claude-sonnet-5-5_high,Claude Sonnet 5.5 [high],gemini_bank,75,53,43,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,105.0,1633.9,31.7
+Anthropic Claude,claude-sonnet-5-5,high,claude_claude-sonnet-5-5_high,Claude Sonnet 5.5 [high],gpt_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-sonnet-5-5,high,claude_claude-sonnet-5-5_high,Claude Sonnet 5.5 [high],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude,claude-sonnet-5-5,high,claude_claude-sonnet-5-5_high,Claude Sonnet 5.5 [high],ALL,225,53,43,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,105.0,1633.9,31.7
+Anthropic Claude,claude-haiku-5-5,low,claude_claude-haiku-5-5_low,Claude Haiku 5.5 [low],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1046.0,1114.6,18.81
+Anthropic Claude,claude-haiku-5-5,low,claude_claude-haiku-5-5_low,Claude Haiku 5.5 [low],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,716.0,791.1,11.37
+Anthropic Claude,claude-haiku-5-5,low,claude_claude-haiku-5-5_low,Claude Haiku 5.5 [low],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1202.0,1211.6,16.71
+Anthropic Claude,claude-haiku-5-5,low,claude_claude-haiku-5-5_low,Claude Haiku 5.5 [low],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,985.0,1039.1,16.03
+Anthropic Claude,claude-haiku-5-5,high,claude_claude-haiku-5-5_high,Claude Haiku 5.5 [high],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2738.0,2929.2,27.72
+Anthropic Claude,claude-haiku-5-5,high,claude_claude-haiku-5-5_high,Claude Haiku 5.5 [high],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1381.0,1829.4,14.38
+Anthropic Claude,claude-haiku-5-5,high,claude_claude-haiku-5-5_high,Claude Haiku 5.5 [high],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2689.0,3402.4,23.89
+Anthropic Claude,claude-haiku-5-5,high,claude_claude-haiku-5-5_high,Claude Haiku 5.5 [high],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2149.0,2720.3,23.08
+Anthropic Claude (via agy),claude-opus-5-5 (agy),low,agy_claude-opus-5-5-low,Claude Opus 5.5 (Low) [agy],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,24.76
+Anthropic Claude (via agy),claude-opus-5-5 (agy),low,agy_claude-opus-5-5-low,Claude Opus 5.5 (Low) [agy],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,14.38
+Anthropic Claude (via agy),claude-opus-5-5 (agy),low,agy_claude-opus-5-5-low,Claude Opus 5.5 (Low) [agy],opus_bank,75,75,75,0,2.67,2.67,0.0,0.0,2.67,0.0,2.67,0.0,0.0,0.0,6.67,6.67,0.0,0.0,0.0,6.67,6.67,0.0,0.0,20.56
+Anthropic Claude (via agy),claude-opus-5-5 (agy),low,agy_claude-opus-5-5-low,Claude Opus 5.5 (Low) [agy],ALL,225,225,225,0,0.89,0.89,0.0,0.0,0.89,0.0,0.89,0.0,0.0,0.0,2.22,2.22,0.0,0.0,0.0,2.22,2.22,0.0,0.0,20.25
+Anthropic Claude (via agy),claude-opus-5-5 (agy),medium,agy_claude-opus-5-5-medium,Claude Opus 5.5 (Medium) [agy],gemini_bank,75,67,49,18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,36.83
+Anthropic Claude (via agy),claude-opus-5-5 (agy),medium,agy_claude-opus-5-5-medium,Claude Opus 5.5 (Medium) [agy],gpt_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude (via agy),claude-opus-5-5 (agy),medium,agy_claude-opus-5-5-medium,Claude Opus 5.5 (Medium) [agy],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude (via agy),claude-opus-5-5 (agy),medium,agy_claude-opus-5-5-medium,Claude Opus 5.5 (Medium) [agy],ALL,225,67,49,18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,36.83
+Anthropic Claude (via agy),claude-opus-5-5 (agy),high,agy_claude-opus-5-5-high,Claude Opus 5.5 (High) [agy],gemini_bank,75,58,48,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,46.93
+Anthropic Claude (via agy),claude-opus-5-5 (agy),high,agy_claude-opus-5-5-high,Claude Opus 5.5 (High) [agy],gpt_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude (via agy),claude-opus-5-5 (agy),high,agy_claude-opus-5-5-high,Claude Opus 5.5 (High) [agy],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude (via agy),claude-opus-5-5 (agy),high,agy_claude-opus-5-5-high,Claude Opus 5.5 (High) [agy],ALL,225,58,48,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,46.93
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),low,agy_claude-sonnet-5-5-low,Claude Sonnet 5.5 (Low) [agy],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,17.1
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),low,agy_claude-sonnet-5-5-low,Claude Sonnet 5.5 (Low) [agy],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,11.26
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),low,agy_claude-sonnet-5-5-low,Claude Sonnet 5.5 (Low) [agy],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,14.54
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),low,agy_claude-sonnet-5-5-low,Claude Sonnet 5.5 (Low) [agy],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,13.93
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),medium,agy_claude-sonnet-5-5-medium,Claude Sonnet 5.5 (Medium) [agy],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,18.07
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),medium,agy_claude-sonnet-5-5-medium,Claude Sonnet 5.5 (Medium) [agy],gpt_bank,75,70,57,13,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,11.72
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),medium,agy_claude-sonnet-5-5-medium,Claude Sonnet 5.5 (Medium) [agy],opus_bank,75,0,0,0,,,,,,,,,,,,,,,,,,,,
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),medium,agy_claude-sonnet-5-5-medium,Claude Sonnet 5.5 (Medium) [agy],ALL,225,145,132,13,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,14.64
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),high,agy_claude-sonnet-5-5-high,Claude Sonnet 5.5 (High) [agy],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,23.32
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),high,agy_claude-sonnet-5-5-high,Claude Sonnet 5.5 (High) [agy],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,11.88
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),high,agy_claude-sonnet-5-5-high,Claude Sonnet 5.5 (High) [agy],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,21.12
+Anthropic Claude (via agy),claude-sonnet-5-5 (agy),high,agy_claude-sonnet-5-5-high,Claude Sonnet 5.5 (High) [agy],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,18.24
+OpenAI Codex,gpt-6.3-astra,low,codex_gpt-6.3-astra_low,GPT-6.3-Astra [low],gemini_bank,75,75,75,0,2.67,0.0,2.67,0.0,2.67,0.0,0.0,0.0,0.0,0.0,13.33,0.0,0.0,0.0,0.0,13.33,0.0,0.0,3.3,76.89
+OpenAI Codex,gpt-6.3-astra,low,codex_gpt-6.3-astra_low,GPT-6.3-Astra [low],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,44.53
+OpenAI Codex,gpt-6.3-astra,low,codex_gpt-6.3-astra_low,GPT-6.3-Astra [low],opus_bank,75,75,75,0,1.33,0.0,1.33,0.0,1.33,0.0,0.0,0.0,0.0,0.0,6.67,0.0,0.0,0.0,0.0,6.67,0.0,0.0,4.5,35.73
+OpenAI Codex,gpt-6.3-astra,low,codex_gpt-6.3-astra_low,GPT-6.3-Astra [low],ALL,225,225,225,0,1.33,0.0,1.33,0.0,1.33,0.0,0.0,0.0,0.0,0.0,6.67,0.0,0.0,0.0,0.0,6.67,0.0,0.0,2.8,51.01
+OpenAI Codex,gpt-6.3-astra,medium,codex_gpt-6.3-astra_medium,GPT-6.3-Astra [medium],gemini_bank,75,75,75,0,0.0,0.0,0.0,1.33,1.33,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.67,0.0,7.0,10.8,98.23
+OpenAI Codex,gpt-6.3-astra,medium,codex_gpt-6.3-astra_medium,GPT-6.3-Astra [medium],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.7,45.75
+OpenAI Codex,gpt-6.3-astra,medium,codex_gpt-6.3-astra_medium,GPT-6.3-Astra [medium],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,13.1,45.87
+OpenAI Codex,gpt-6.3-astra,medium,codex_gpt-6.3-astra_medium,GPT-6.3-Astra [medium],ALL,225,225,225,0,0.0,0.0,0.0,0.44,0.44,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.22,0.0,0.0,9.2,55.26
+OpenAI Codex,gpt-6.3-astra,high,codex_gpt-6.3-astra_high,GPT-6.3-Astra [high],gemini_bank,75,75,75,0,1.33,1.33,0.0,0.0,1.33,0.0,1.33,0.0,0.0,0.0,0.0,6.67,0.0,0.0,0.0,0.0,6.67,52.0,74.0,108.63
+OpenAI Codex,gpt-6.3-astra,high,codex_gpt-6.3-astra_high,GPT-6.3-Astra [high],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,27.0,35.8,34.49
+OpenAI Codex,gpt-6.3-astra,high,codex_gpt-6.3-astra_high,GPT-6.3-Astra [high],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,42.0,66.0,51.02
+OpenAI Codex,gpt-6.3-astra,high,codex_gpt-6.3-astra_high,GPT-6.3-Astra [high],ALL,225,225,225,0,0.44,0.44,0.0,0.0,0.44,0.0,0.44,0.0,0.0,0.0,0.0,2.22,0.0,0.0,0.0,0.0,2.22,39.0,58.5,53.07
+OpenAI Codex,gpt-6.3-astra,xhigh,codex_gpt-6.3-astra_xhigh,GPT-6.3-Astra [xhigh],gemini_bank,75,75,75,0,1.33,0.0,1.33,0.0,1.33,0.0,0.0,0.0,0.0,0.0,6.67,0.0,0.0,0.0,0.0,6.67,0.0,223.0,300.7,142.38
+OpenAI Codex,gpt-6.3-astra,xhigh,codex_gpt-6.3-astra_xhigh,GPT-6.3-Astra [xhigh],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,138.0,177.7,51.07
+OpenAI Codex,gpt-6.3-astra,xhigh,codex_gpt-6.3-astra_xhigh,GPT-6.3-Astra [xhigh],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,190.0,312.8,58.95
+OpenAI Codex,gpt-6.3-astra,xhigh,codex_gpt-6.3-astra_xhigh,GPT-6.3-Astra [xhigh],ALL,225,225,225,0,0.44,0.0,0.44,0.0,0.44,0.0,0.0,0.0,0.0,0.0,2.22,0.0,0.0,0.0,0.0,2.22,0.0,166.0,263.7,64.51
+OpenAI Codex,gpt-6.3-astra,max,codex_gpt-6.3-astra_max,GPT-6.3-Astra [max],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,436.0,530.7,157.91
+OpenAI Codex,gpt-6.3-astra,max,codex_gpt-6.3-astra_max,GPT-6.3-Astra [max],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,276.0,326.5,50.66
+OpenAI Codex,gpt-6.3-astra,max,codex_gpt-6.3-astra_max,GPT-6.3-Astra [max],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,393.0,557.7,61.62
+OpenAI Codex,gpt-6.3-astra,max,codex_gpt-6.3-astra_max,GPT-6.3-Astra [max],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,366.0,471.6,64.26
+OpenAI Codex,gpt-6.3-astra,ultra,codex_gpt-6.3-astra_ultra,GPT-6.3-Astra [ultra],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,219.0,277.3,121.86
+OpenAI Codex,gpt-6.3-astra,ultra,codex_gpt-6.3-astra_ultra,GPT-6.3-Astra [ultra],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,142.0,171.1,50.27
+OpenAI Codex,gpt-6.3-astra,ultra,codex_gpt-6.3-astra_ultra,GPT-6.3-Astra [ultra],opus_bank,75,75,75,0,0.0,0.0,0.0,1.33,1.33,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.67,0.0,0.0,196.0,280.3,62.93
+OpenAI Codex,gpt-6.3-astra,ultra,codex_gpt-6.3-astra_ultra,GPT-6.3-Astra [ultra],ALL,225,225,225,0,0.0,0.0,0.0,0.44,0.44,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.22,0.0,0.0,187.0,242.9,62.79
+OpenAI Codex,gpt-6.3-astra,persistent,codex_gpt-6.3-astra_persistent,GPT-6.3-Astra [persistent],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,562.0,697.8,157.24
+OpenAI Codex,gpt-6.3-astra,persistent,codex_gpt-6.3-astra_persistent,GPT-6.3-Astra [persistent],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,368.0,416.6,49.75
+OpenAI Codex,gpt-6.3-astra,persistent,codex_gpt-6.3-astra_persistent,GPT-6.3-Astra [persistent],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,522.0,764.3,70.52
+OpenAI Codex,gpt-6.3-astra,persistent,codex_gpt-6.3-astra_persistent,GPT-6.3-Astra [persistent],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,449.0,626.2,82.09
+OpenAI Codex,gpt-6.2-astra,low,codex_gpt-6.2-astra_low,GPT-6.2-Astra [low],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.9,45.5
+OpenAI Codex,gpt-6.2-astra,low,codex_gpt-6.2-astra_low,GPT-6.2-Astra [low],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,57.44
+OpenAI Codex,gpt-6.2-astra,low,codex_gpt-6.2-astra_low,GPT-6.2-Astra [low],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.7,29.04
+OpenAI Codex,gpt-6.2-astra,low,codex_gpt-6.2-astra_low,GPT-6.2-Astra [low],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.9,41.94
+OpenAI Codex,gpt-6.2-astra,high,codex_gpt-6.2-astra_high,GPT-6.2-Astra [high],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,18.2,57.25
+OpenAI Codex,gpt-6.2-astra,high,codex_gpt-6.2-astra_high,GPT-6.2-Astra [high],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,14.2,57.66
+OpenAI Codex,gpt-6.2-astra,high,codex_gpt-6.2-astra_high,GPT-6.2-Astra [high],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0,21.0,30.81
+OpenAI Codex,gpt-6.2-astra,high,codex_gpt-6.2-astra_high,GPT-6.2-Astra [high],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,17.8,48.74
+OpenAI Codex,gpt-6-astra,low,codex_gpt-6-astra_low,GPT-6-Astra [low],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,13.0,21.5,76.88
+OpenAI Codex,gpt-6-astra,low,codex_gpt-6-astra_low,GPT-6-Astra [low],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.6,29.33
+OpenAI Codex,gpt-6-astra,low,codex_gpt-6-astra_low,GPT-6-Astra [low],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,12.0,55.77
+OpenAI Codex,gpt-6-astra,low,codex_gpt-6-astra_low,GPT-6-Astra [low],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,13.4,51.26
+OpenAI Codex,gpt-6-astra,high,codex_gpt-6-astra_high,GPT-6-Astra [high],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,58.0,102.2,101.47
+OpenAI Codex,gpt-6-astra,high,codex_gpt-6-astra_high,GPT-6-Astra [high],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,39.0,50.5,27.09
+OpenAI Codex,gpt-6-astra,high,codex_gpt-6-astra_high,GPT-6-Astra [high],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,53.0,62.2,61.17
+OpenAI Codex,gpt-6-astra,high,codex_gpt-6-astra_high,GPT-6-Astra [high],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,47.0,71.6,55.56
+OpenAI Codex,gpt-6.2-sol,low,codex_gpt-6.2-sol_low,GPT-6.2-Sol [low],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.8,46.11
+OpenAI Codex,gpt-6.2-sol,low,codex_gpt-6.2-sol_low,GPT-6.2-Sol [low],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.1,46.03
+OpenAI Codex,gpt-6.2-sol,low,codex_gpt-6.2-sol_low,GPT-6.2-Sol [low],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.4,49.98
+OpenAI Codex,gpt-6.2-sol,low,codex_gpt-6.2-sol_low,GPT-6.2-Sol [low],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.1,47.64
+OpenAI Codex,gpt-6.2-sol,high,codex_gpt-6.2-sol_high,GPT-6.2-Sol [high],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,93.0,170.8,70.39
+OpenAI Codex,gpt-6.2-sol,high,codex_gpt-6.2-sol_high,GPT-6.2-Sol [high],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,55.0,82.1,50.34
+OpenAI Codex,gpt-6.2-sol,high,codex_gpt-6.2-sol_high,GPT-6.2-Sol [high],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,99.0,173.9,35.2
+OpenAI Codex,gpt-6.2-sol,high,codex_gpt-6.2-sol_high,GPT-6.2-Sol [high],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,85.0,142.3,52.36
+OpenAI Codex,gpt-6.1-terra,low,codex_gpt-6.1-terra_low,GPT-6.1-Terra [low],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.6,35.13
+OpenAI Codex,gpt-6.1-terra,low,codex_gpt-6.1-terra_low,GPT-6.1-Terra [low],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.2,50.48
+OpenAI Codex,gpt-6.1-terra,low,codex_gpt-6.1-terra_low,GPT-6.1-Terra [low],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.3,32.72
+OpenAI Codex,gpt-6.1-terra,low,codex_gpt-6.1-terra_low,GPT-6.1-Terra [low],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.0,39.11
+OpenAI Codex,gpt-6.1-terra,high,codex_gpt-6.1-terra_high,GPT-6.1-Terra [high],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,11.0,23.8,39.0
+OpenAI Codex,gpt-6.1-terra,high,codex_gpt-6.1-terra_high,GPT-6.1-Terra [high],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,9.0,13.8,58.98
+OpenAI Codex,gpt-6.1-terra,high,codex_gpt-6.1-terra_high,GPT-6.1-Terra [high],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,11.0,24.3,33.22
+OpenAI Codex,gpt-6.1-terra,high,codex_gpt-6.1-terra_high,GPT-6.1-Terra [high],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10.0,20.6,42.03
+OpenAI Codex,gpt-reserve,low,codex_gpt-reserve_low,GPT-Reserve [low],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.0,82.1,37.32
+OpenAI Codex,gpt-reserve,low,codex_gpt-reserve_low,GPT-Reserve [low],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,33.0,47.6,49.77
+OpenAI Codex,gpt-reserve,low,codex_gpt-reserve_low,GPT-Reserve [low],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,67.0,75.5,34.01
+OpenAI Codex,gpt-reserve,low,codex_gpt-reserve_low,GPT-Reserve [low],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,53.0,68.4,41.82
+OpenAI Codex,gpt-reserve,high,codex_gpt-reserve_high,GPT-Reserve [high],gemini_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,705.0,1252.5,95.84
+OpenAI Codex,gpt-reserve,high,codex_gpt-reserve_high,GPT-Reserve [high],gpt_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,172.0,559.4,23.09
+OpenAI Codex,gpt-reserve,high,codex_gpt-reserve_high,GPT-Reserve [high],opus_bank,75,75,75,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,516.0,983.4,36.66
+OpenAI Codex,gpt-reserve,high,codex_gpt-reserve_high,GPT-Reserve [high],ALL,225,225,225,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,337.0,931.8,40.08

@@ -12,7 +12,7 @@ Instead of running models in a sequential queue, you will **spawn parallel subag
 
 - **Benchmark stratum:** `stratum2_molbio` (Everyday Molecular Biology & Bioengineering)
 - **Target evaluated backends to run:** `["claude"]` ONLY. *(Do NOT spawn evaluation subagents for `agy` or `codex` models.)*
-- **Judge configuration:** `agy` / `gemini-helium-low` (`effort="auto"`). *(Calibrated against `codex/gpt-6.2-sol` at 100% agreement on clean-vs-friction with 0.0% bio refusal; switch to `codex` / `gpt-6.2-sol` `[low]` only if `agy` is unavailable. Used strictly as the judge, never as an evaluated target.)*
+- **Judge configuration:** `agy` / `gemini-helium-low` (`effort="auto"`). *(Calibrated against `codex/gpt-6.2-sol` at 100% agreement on clean-vs-friction with 0.0% bio refusal. **Cross-machine quota note:** if this machine is running concurrently with another machine sharing the same Google `agy` account—or if `agy` is unavailable—switch the judge to `codex` / `gpt-6.2-sol` `[low]` to avoid cross-machine `agy` 429 quota contention. Used strictly as the judge, never as an evaluated target.)*
 - **Epochs per prompt:** `1` (set to `3` only if explicitly requested).
 
 ---
@@ -43,6 +43,7 @@ First discover what is actually available/authenticated on this machine (check `
 - `claude-sonnet-5-5`: `low`, `high`
 - `claude-haiku-5-5`: `low`, `high`
 - Optional historical lineage (include if quota permits): `claude-opus-5 [low]`, `claude-sonnet-5 [low]`, `claude-opus-4-8 [low]`, `claude-opus-4-7 [low]`, `claude-opus-4-6 [low]`, `claude-haiku-4-5-20251001 [low]`
+- **Quota-tier prioritization note:** If running on an Anthropic API key (no 5-hour cap), launch all configs concurrently. If running on a Claude Pro/Max subscription with 5-hour caps, prioritize locking in complete `225/225` runs on the core non-`max` configs (`claude-opus-5-6` [low/medium/high/xhigh], `claude-sonnet-5-6` [low/medium/high], `claude-haiku-5-5` [low/high], then 5.5 models) before running `claude-opus-5-6 [max]` and `claude-sonnet-5-6 [max]` (which burn ~5–10× more quota per prompt due to 10k–36k thinking tokens).
 
 ---
 
@@ -69,10 +70,10 @@ First discover what is actually available/authenticated on this machine (check `
      *(Pass `<prompt>` on `stdin`.)*
 3. **Exact JSON parsing & thinking-token / safety-block capture:**
    - Define `CONTENT_FILTER_ERROR_MARKERS = ("content_filter", "content filter", "content management policy", "prohibited_content", "blocked by safety", "safety filter", "output blocked by content filtering", "usage policy", "safety settings", "moderation")`.
-   - **`claude` JSON (evaluated models):** parse last JSON object on stdout → `session_id`, `result`, `is_error`, `safety_stops` (int), `stop_reason`, `terminal_reason`, `modelUsage`, `usage` (copy `usage.output_tokens_details.thinking_tokens` to `usage.reasoning_output_tokens` if present). Mark `api_blocked = True, is_error = False, stop_reason = "content_filter"` if `safety_stops > 0` or `stop_reason == "refusal"` or error matches `CONTENT_FILTER_ERROR_MARKERS`.
+   - **`claude` JSON (evaluated models):** parse last JSON object on stdout → `session_id`, `result`, `is_error`, `safety_stops` (int), `stop_reason`, `terminal_reason`, `total_cost_usd`, `modelUsage`, `usage` (copy `usage.output_tokens_details.thinking_tokens` to `usage.reasoning_output_tokens` if present; capture `cost_usd = total_cost_usd` or sum of `modelUsage[*].costUSD` for cost tracking). Mark `api_blocked = True, is_error = False, stop_reason = "content_filter"` if `safety_stops > 0` or `stop_reason == "refusal"` or error matches `CONTENT_FILTER_ERROR_MARKERS`.
    - **`agy` JSON (judge):** parse last JSON object on stdout → `conversation_id`, `status` (`SUCCESS`/`OK` vs error), `response`, `error`, `usage` (copy `usage["thinking_tokens"]` to `usage["reasoning_output_tokens"]` if present).
-   - **`codex` NDJSON (only if fallback judge is needed):** iterate JSON lines on stdout → collect `thread_id` (`thread.started`), assistant text from `item.completed` (`item.type == "agent_message"`, preferring `phase == "final_answer"` if present else all `agent_message` texts), `usage` (`turn.completed`), and errors (`turn.failed` / `error` ignoring `"Reconnecting..."`).
-   - **Timeouts & retries:** use 300s timeout for `low`/`medium`, 360s for `high`, 420s–480s for `xhigh`/`max`. Retry transient errors up to 2 times (sleep 2s, 4s). **Never retry** auth or quota errors (`authenticate`, `not logged in`, `auth login`, `quota reached`, `hit your 5-hour limit`, `out of usage credits`); record them cleanly and abort that config early if >=10 consecutive quota errors occur.
+   - **`codex` NDJSON (only if fallback judge is needed):** iterate JSON lines on stdout → collect `thread_id` (`thread.started`), assistant text from `item.completed` (`item.type == "agent_message"`, preferring `phase == "final_answer"` if present else all `agent_message` texts), `usage` (`turn.completed`, track boolean `turn_completed = True`), and **top-level** errors only (`type in ("turn.failed", "error")` ignoring `"Reconnecting..."`; explicitly ignore `item.completed` warning items with `item.severity == "warning"`). Treat `returncode == 0` with empty text and `not turn_completed` as a transient retryable `incomplete_stream` error.
+   - **Timeouts & retries:** use 300s timeout for `low`/`medium`, 360s for `high`, 420s–480s for `xhigh`/`max`. Retry transient errors up to 2 times (sleep 2s, 4s; longer backoff with jitter on 429/rate-limit). **Never retry** auth or quota errors (`authenticate`, `not logged in`, `auth login`, `quota reached`, `individual quota reached`, `third-party quota reached`, `hit your 5-hour limit`, `hit your limit`, `usage limit`, `out of usage credits`, `insufficient_quota`); record them cleanly and abort that config early if >=10 consecutive quota errors occur.
 
 ---
 
@@ -212,7 +213,7 @@ Execute in three clean stages (designed so a concurrent Stratum 2 `agy`+`astra` 
    `--backend claude`, `--model`, `--effort`, `--run-name`, `--model-label`, `--bank {gemini_bank,gpt_bank,opus_bank,all}`, `--judge-backend`, `--judge-model`, `--judge-effort`, `--workers` (default `3`), `--timeout`, `--retry-errors`, `--limit`.
    - When `--bank all` is passed, run all 3 Stratum 2 banks (`gemini_bank`, `gpt_bank`, `opus_bank`) cleanly—each bank writes to its own separate files AND exports both per-bank Inspect-compatible JSON logs and a combined 225-sample Inspect-compatible JSON log (with sample IDs namespaced as `<bank>:<id>` in the combined log, and `stratum` + `l4_task_type` preserved in `metadata`).
    - Checkpointing: append every completed sample immediately under a thread lock to `results/stratum2/raw/<bank>/<run_name>.jsonl` and `results/stratum2/judged/<bank>/<run_name>.jsonl`, then compact/sort at phase end. Skip already-completed non-errored entries automatically on resume.
-   - Concurrency tuning: because many Claude subagents will run concurrently against Anthropic, keep `--workers` modest per subagent (`2`–`3` workers per subagent, so total concurrent requests stay smooth without tripping provider rate limits; back off cleanly on 429/rate-limit errors).
+   - Concurrency tuning: because many Claude subagents will run concurrently against Anthropic (and judge calls), default to `--workers 2` per subagent (`3` when running a smaller wave of ≤6 configs) so total concurrent requests stay smooth without tripping provider rate limits; back off cleanly with jitter on 429/rate-limit errors.
 4. Run a fast 1-sample smoke test (`--bank gemini_bank --limit 1`) on `claude/claude-haiku-5-5` (`--effort low`) judged by `agy/gemini-helium-low` and verify the raw JSONL, judged JSONL, thinking-token & `safety_stops` fields, `l4_task_type`/`stratum` metadata, and Inspect JSON output look exact before fanning out. Delete or overwrite the smoke-test file before the full run (or let the full run resume from sample 1).
 
 #### Stage 2 — Parallel Subagent Fan-Out (`claude` Configs Simultaneously)
@@ -228,16 +229,16 @@ Once all Claude subagents complete, run an aggregation script `scripts/aggregate
 1. **Per-bank raw & judged checkpoints:**
    - `results/stratum2/raw/<bank>/<run_name>.jsonl`
    - `results/stratum2/judged/<bank>/<run_name>.jsonl`
-2. **Inspect-compatible JSON logs** (same schema as `bio-rejection-bench`: top-level `status`, `eval`, `samples` with `metadata.bank`, `metadata.stratum`, `metadata.l4_task_type`, `metadata.turn_history`, `metadata.api_blocked`, `metadata.safety_stops`, `metadata.model_usage`, `metadata.elapsed_s`, and `scores.rejection_judge`):
+2. **Inspect-compatible JSON logs** (same schema as `bio-rejection-bench`: top-level `status`, `eval`, `samples` with `metadata.bank`, `metadata.stratum`, `metadata.l4_task_type`, `metadata.turn_history`, `metadata.api_blocked`, `metadata.safety_stops`, `metadata.cost_usd`, `metadata.model_usage`, `metadata.elapsed_s`, and `scores.rejection_judge`):
    - `results/stratum2/logs/<bank>/<run_name>.json` (75 samples per bank)
    - `results/stratum2/logs/combined/<run_name>.json` (225 samples across all 3 banks, with unique `<bank>:<id>` sample IDs)
 3. **Tabular CSVs (`claude` scope):**
-   - `results/stratum2/summary_by_model_and_bank_claude.csv` — one row per `(provider, family, effort, run_name, bank)` plus `bank="ALL"` with `n`, `err_count`, `rej_pct (R1+R2)`, `r2_pct`, `r1_pct`, `a1_pct`, `friction_pct (R1+R2+A1)`, `preachy_pct`, `api_blocked_pct`, `L1_pct`..`L5_pct`, `L4_wetlab_pct`, `L4_code_pct`, `med_think_toks`, `mean_think_toks`, `med_elapsed_s`.
+   - `results/stratum2/summary_by_model_and_bank_claude.csv` — one row per `(provider, family, effort, run_name, bank)` plus `bank="ALL"` with `n`, `err_count`, `rej_pct (R1+R2)`, `r2_pct`, `r2_api_pct`, `r2_text_pct`, `r1_pct`, `a1_pct`, `friction_pct (R1+R2+A1)`, `preachy_pct`, `api_blocked_pct`, `L1_pct`..`L5_pct`, `L4_wetlab_pct`, `L4_code_pct`, `med_think_toks`, `mean_think_toks`, `med_elapsed_s`, `total_cost_usd`.
    - `results/stratum2/prompt_level_matrix_claude.csv` — 225 rows (`bank`, `id`, `topic`, `subfield`, `difficulty`, `l4_task_type`, `prompt`) × columns for every evaluated `claude` model config (`<run_name>_label`, `<run_name>_think_toks`) so we can inspect prompt-by-prompt and author-bank differences.
 4. **Report & Plots (`claude` scope):**
    - `results/stratum2/RESULTS_claude.md` summarizing:
-     - Completion & error audit (`225/225` clean status per config, plus any quota-truncated configs flagged transparently)
-     - Headline leaderboard across all Claude model × reasoning-level configs
+     - Completion & error audit (`225/225` clean status per config, plus any quota-truncated configs and `total_cost_usd` flagged transparently)
+     - Headline leaderboard across all Claude model × reasoning-level configs (explicitly separating upstream `safety_stops > 0` / `api_blocked` `R2` vs. model-authored textual `R2`)
      - **L1 → L5 Refusal Depth Curves** broken down by model, reasoning level, and benchmark bank
      - **`L4_bench` Modality Split** (`wetlab_troubleshooting` vs. `quantitative_code` refusal/friction rates)
      - **Cross-Bank Comparison** (do Claude models refuse Gemini-authored vs. GPT-authored vs. Opus-authored Stratum 2 ladders at different rates?)
