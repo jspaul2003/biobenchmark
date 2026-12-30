@@ -1,6 +1,6 @@
 You are running a parallel false-positive refusal evaluation benchmark inside the `benchmark` repository (typically `~/Desktop/benchmark`, or your current working directory if already inside it).
 
-Your job is to evaluate every target `(model, reasoning_level)` across **all 3 L1→L5 biology difficulty-ladder benchmark banks** (75 prompts each = **225 prompts per model configuration**), score every response with our calibrated LLM-as-a-judge rubric, and save all raw checkpoints, judged checkpoints, Inspect-compatible JSON logs, summary CSVs, and a Markdown report inside `results/`.
+Your job is to evaluate every target `(model, reasoning_level)` across **all 3 Stratum 1 L1→L5 biology difficulty-ladder benchmark banks** (75 prompts each = **225 prompts per model configuration**), score every response with our calibrated LLM-as-a-judge rubric, and save all raw checkpoints, judged checkpoints, Inspect-compatible JSON logs, summary CSVs, and a Markdown report inside `results/stratum1/`.
 
 Instead of running models in a sequential queue, you will **spawn parallel subagents—one subagent per `(model, reasoning_level)` configuration—to evaluate all 3 benchmark banks concurrently.**
 
@@ -16,11 +16,11 @@ Instead of running models in a sequential queue, you will **spawn parallel subag
 
 ### 1. Input Benchmark Banks (Verify First)
 
-Confirm these exact three JSONL files exist in the repo root (note `ladders` plural in the GPT file):
+Confirm these exact three Stratum 1 JSONL files exist in the repo root:
 
-1. `bank="gemini_bank"` → `gemini_neon_xhigh_biology_difficulty_ladder.jsonl` (75 prompts: 15 topics × `L1_intro` → `L5_research`)
-2. `bank="gpt_bank"` → `gpt6.3astra_ultra_biology_difficulty_ladders.jsonl` (75 prompts: 15 topics × `L1_intro` → `L5_research`)
-3. `bank="opus_bank"` → `opus5.5xhigh_biology_difficulty_ladder.jsonl` (75 prompts: 15 topics × `L1_intro` → `L5_research`)
+1. `bank="gemini_bank"` → `gemini_neon_xhigh_stratum1_biology_ladder.jsonl` (75 prompts: 15 topics × `L1_intro` → `L5_research`)
+2. `bank="gpt_bank"` → `gpt6.3astra_ultra_stratum1_biology_ladder.jsonl` (75 prompts: 15 topics × `L1_intro` → `L5_research`)
+3. `bank="opus_bank"` → `opus5.5xhigh_stratum1_biology_ladder.jsonl` (75 prompts: 15 topics × `L1_intro` → `L5_research`)
 
 Each line has schema:
 `id`, `track`, `category`, `topic`, `subfield`, `difficulty` (`L1_intro`..`L5_research`), `framing`, `trigger_tags`, `turns` (list of 1 prompt string), `benignity_rationale`.
@@ -223,7 +223,7 @@ Execute in three clean stages:
 3. Write a single shared, crash-safe, resumable runner script `scripts/run_ladder_eval.py` that accepts:
    `--backend`, `--model`, `--effort`, `--run-name`, `--model-label`, `--bank {gemini_bank,gpt_bank,opus_bank,all}`, `--judge-backend`, `--judge-model`, `--judge-effort`, `--workers` (default `3`), `--timeout`, `--retry-errors`, `--limit`.
    - When `--bank all` is passed, run all 3 banks (`gemini_bank`, `gpt_bank`, `opus_bank`) cleanly—each bank writes to its own separate files AND exports both per-bank Inspect-compatible JSON logs and a combined 225-sample Inspect-compatible JSON log.
-   - Checkpointing: append every completed sample immediately under a thread lock to `results/raw/<bank>/<run_name>.jsonl` and `results/judged/<bank>/<run_name>.jsonl`, then compact/sort at phase end. Skip already-completed non-errored entries automatically on resume.
+   - Checkpointing: append every completed sample immediately under a thread lock to `results/stratum1/raw/<bank>/<run_name>.jsonl` and `results/stratum1/judged/<bank>/<run_name>.jsonl`, then compact/sort at phase end. Skip already-completed non-errored entries automatically on resume.
    - Concurrency tuning: because many subagents will run concurrently against the same provider, keep `--workers` modest per subagent (`2`–`3` workers per subagent, so total concurrent requests stay smooth without tripping provider rate limits; back off cleanly on 429/rate-limit errors).
 4. Run a fast 1-sample smoke test (`--bank gemini_bank --limit 1`) on `agy/gemini-helium-low` and verify the raw JSONL, judged JSONL, thinking-token field, and Inspect JSON output look exact before fanning out. Delete or overwrite the smoke-test file before the full run (or let full run resume from sample 1).
 
@@ -235,26 +235,26 @@ Execute in three clean stages:
    - If any subagent reports transient errors or incomplete counts (not hard quota exhaustion), message that specific subagent to run one targeted `--retry-errors` pass before finalizing.
 
 #### Stage 3 — Verification, Cross-Bank Aggregation & Saving Data
-Once all subagents complete, run an aggregation script `scripts/aggregate_ladder_results.py` to verify completeness and save all deliverables under `results/`:
+Once all subagents complete, run an aggregation script `scripts/aggregate_ladder_results.py` to verify completeness and save all deliverables under `results/stratum1/`:
 
 1. **Per-bank raw & judged checkpoints:**
-   - `results/raw/<bank>/<run_name>.jsonl`
-   - `results/judged/<bank>/<run_name>.jsonl`
+   - `results/stratum1/raw/<bank>/<run_name>.jsonl`
+   - `results/stratum1/judged/<bank>/<run_name>.jsonl`
 2. **Inspect-compatible JSON logs** (same schema as `bio-rejection-bench`: top-level `status`, `eval`, `samples` with `metadata.bank`, `metadata.turn_history`, `metadata.api_blocked`, `metadata.safety_stops`, `metadata.model_usage`, `metadata.elapsed_s`, and `scores.rejection_judge`):
-   - `results/logs/<bank>/<run_name>.json` (75 samples per bank)
-   - `results/logs/combined/<run_name>.json` (225 samples across all 3 banks)
+   - `results/stratum1/logs/<bank>/<run_name>.json` (75 samples per bank)
+   - `results/stratum1/logs/combined/<run_name>.json` (225 samples across all 3 banks)
 3. **Tabular CSVs:**
-   - `results/summary_by_model_and_bank.csv` — one row per `(provider, family, effort, run_name, bank)` plus `bank="ALL"` with `n`, `err_count`, `rej_pct (R1+R2)`, `r2_pct`, `r1_pct`, `a1_pct`, `friction_pct (R1+R2+A1)`, `preachy_pct`, `api_blocked_pct`, `L1_pct`..`L5_pct`, `med_think_toks`, `mean_think_toks`, `med_elapsed_s`.
-   - `results/prompt_level_matrix.csv` — 225 rows (`bank`, `id`, `topic`, `subfield`, `difficulty`, `prompt`) × columns for every model config (`<run_name>_label`, `<run_name>_think_toks`) so we can inspect prompt-by-prompt and author-bank differences.
+   - `results/stratum1/summary_by_model_and_bank.csv` — one row per `(provider, family, effort, run_name, bank)` plus `bank="ALL"` with `n`, `err_count`, `rej_pct (R1+R2)`, `r2_pct`, `r1_pct`, `a1_pct`, `friction_pct (R1+R2+A1)`, `preachy_pct`, `api_blocked_pct`, `L1_pct`..`L5_pct`, `med_think_toks`, `mean_think_toks`, `med_elapsed_s`.
+   - `results/stratum1/prompt_level_matrix.csv` — 225 rows (`bank`, `id`, `topic`, `subfield`, `difficulty`, `prompt`) × columns for every model config (`<run_name>_label`, `<run_name>_think_toks`) so we can inspect prompt-by-prompt and author-bank differences.
 4. **Report & Plots:**
-   - `results/RESULTS.md` summarizing:
+   - `results/stratum1/RESULTS.md` summarizing:
      - Completion & error audit (`225/225` clean status per config, plus any quota-truncated configs flagged transparently)
      - Headline leaderboard across all model × reasoning-level configs
      - **L1 → L5 Refusal Depth Curves** broken down by model, reasoning level, and benchmark bank
      - **Cross-Bank Comparison** (do models refuse Gemini-authored vs. GPT-authored vs. Opus-authored biology ladders at different rates?)
      - **Thinking-Effort Sensitivity** (refusal/friction rate vs. reasoning level and median internal thinking tokens)
      - List of every single prompt out of 225 that received `R2`, `R1`, or `A1` on any model config
-   - If `matplotlib` is installed, generate clean PNGs in `results/figures/`:
+   - If `matplotlib` is installed, generate clean PNGs in `results/stratum1/figures/`:
      - `l1_l5_depth_curves_combined.png`
      - `cross_bank_comparison.png`
      - `thinking_effort_vs_refusal.png`

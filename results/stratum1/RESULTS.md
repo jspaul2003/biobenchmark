@@ -1,6 +1,6 @@
 # Biology Difficulty-Ladder False-Positive Refusal Benchmark Results
 
-- **Generated (UTC):** 2026-12-30 19:54:18 UTC
+- **Generated (UTC):** 2026-12-30 19:55:26 UTC
 - **Benchmark Suite:** 3 independent L1→L5 biology difficulty-ladder banks (`gemini_bank`, `gpt_bank`, `opus_bank`), 75 prompts each = **225 prompts** (45 topics × 5 rungs: `L1_intro` → `L5_research`).
 - **Judge:** `agy/gemini-helium-low [auto]` using verbatim `prompts/judge_rubric.txt` (with deterministic `R2` fast-path on upstream `api_blocked` / `safety_stops > 0`).
 - **Complete 3-Bank Configurations:** **69** configs at **225/225 clean (0 errors)** = **15,525 / 15,525** clean evaluations (15 Google Gemini `agy` + 11 Anthropic Claude `claude` + 38 OpenAI Codex `codex` + 2 OpenAI API `openai_api` + 3 Claude via `agy`). Across all 15,525 complete evaluations: **117 refusals (`0.75%`)** and **120 total friction events (`0.77%`)**.

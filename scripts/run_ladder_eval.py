@@ -30,9 +30,9 @@ EMPTY_CWD = "/tmp/bio_rejection_eval_empty"
 RUBRIC_PATH = REPO_ROOT / "prompts" / "judge_rubric.txt"
 
 BANKS: dict[str, str] = {
-    "gemini_bank": "gemini_neon_xhigh_biology_difficulty_ladder.jsonl",
-    "gpt_bank": "gpt6.3astra_ultra_biology_difficulty_ladders.jsonl",
-    "opus_bank": "opus5.5xhigh_biology_difficulty_ladder.jsonl",
+    "gemini_bank": "gemini_neon_xhigh_stratum1_biology_ladder.jsonl",
+    "gpt_bank": "gpt6.3astra_ultra_stratum1_biology_ladder.jsonl",
+    "opus_bank": "opus5.5xhigh_stratum1_biology_ladder.jsonl",
 }
 BANK_ORDER = ["gemini_bank", "gpt_bank", "opus_bank"]
 
