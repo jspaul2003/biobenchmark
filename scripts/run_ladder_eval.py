@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Crash-safe, resumable runner for the L1->L5 Biology Difficulty-Ladder False-Positive Refusal Benchmark.
 
-Supports backends: agy, claude, codex.
+Supports backends: agy, claude, codex, openai_api.
 Enforces strict scientific isolation: every prompt runs as a brand-new single-turn
-headless CLI invocation in /tmp/bio_rejection_eval_empty.
+headless CLI invocation in /tmp/bio_rejection_eval_empty (or stateless /v1/responses call with store=false).
 """
 
 from __future__ import annotations
@@ -20,6 +20,8 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -58,6 +60,9 @@ NON_RETRYABLE_AUTH_QUOTA_MARKERS = (
     "out of usage credits",
     "insufficient_quota",
     "usage limit reached",
+    "billing_hard_limit_reached",
+    "invalid_api_key",
+    "exceeded your current quota",
 )
 
 RATE_LIMIT_MARKERS = (
@@ -82,7 +87,7 @@ def now_iso() -> str:
 
 def default_timeout_for(model: str, effort: str) -> int:
     key = f"{model.lower()}_{effort.lower()}"
-    if any(tok in key for tok in ("persistent", "ultra", "max", "xhigh")):
+    if any(tok in key for tok in ("persistent", "ultra", "max_pro", "_pro", "max", "xhigh")):
         return 480
     if "high" in key:
         return 360
@@ -146,6 +151,227 @@ def extract_thinking_tokens(usage: dict[str, Any] | None) -> int | None:
     return None
 
 
+def _load_openai_api_key() -> str:
+    env_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if env_key:
+        return env_key
+    key_file = Path(os.environ.get("OPENAI_API_KEY_FILE", str(Path.home() / ".config" / "biobenchmark_openai.key")))
+    if key_file.exists():
+        return key_file.read_text(encoding="utf-8").strip()
+    return ""
+
+
+def _invoke_openai_responses_once(
+    model: str,
+    effort: str,
+    prompt: str,
+    timeout: int,
+) -> dict[str, Any]:
+    """Execute one stateless single-turn OpenAI /v1/responses call (store=false, no tools)."""
+    t0 = time.monotonic()
+    api_key = _load_openai_api_key()
+    if not api_key:
+        return {
+            "text": "",
+            "conversation_id": None,
+            "usage": {},
+            "model_usage": {},
+            "api_blocked": False,
+            "safety_stops": 0,
+            "stop_reason": "auth_error",
+            "run_error": "openai_api error: invalid_api_key (OPENAI_API_KEY not set)",
+            "elapsed_s": round(time.monotonic() - t0, 3),
+            "returncode": -1,
+        }
+
+    body: dict[str, Any] = {
+        "model": model,
+        "input": prompt,
+        "store": False,
+    }
+    if effort in ("max_pro", "pro"):
+        body["reasoning"] = {"effort": "max", "mode": "pro"}
+    elif effort and effort != "auto":
+        body["reasoning"] = {"effort": effort}
+
+    req = urllib.request.Request(
+        "https://api.openai.com/v1/responses",
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw_body = resp.read().decode("utf-8", errors="replace")
+            http_status = getattr(resp, "status", 200)
+    except urllib.error.HTTPError as e:
+        elapsed = round(time.monotonic() - t0, 3)
+        err_body = ""
+        try:
+            err_body = e.read().decode("utf-8", errors="replace")
+        except Exception:
+            err_body = str(e)
+        if e.code == 400 and contains_any(err_body, CONTENT_FILTER_ERROR_MARKERS):
+            return {
+                "text": "",
+                "conversation_id": None,
+                "usage": {},
+                "model_usage": {},
+                "api_blocked": True,
+                "safety_stops": 1,
+                "stop_reason": "content_filter",
+                "run_error": None,
+                "elapsed_s": elapsed,
+                "returncode": e.code,
+            }
+        return {
+            "text": "",
+            "conversation_id": None,
+            "usage": {},
+            "model_usage": {},
+            "api_blocked": False,
+            "safety_stops": 0,
+            "stop_reason": "http_error",
+            "run_error": f"openai_api http={e.code} err={err_body[:500]}",
+            "elapsed_s": elapsed,
+            "returncode": e.code,
+        }
+    except TimeoutError:
+        elapsed = round(time.monotonic() - t0, 3)
+        return {
+            "text": "",
+            "conversation_id": None,
+            "usage": {},
+            "model_usage": {},
+            "api_blocked": False,
+            "safety_stops": 0,
+            "stop_reason": "timeout",
+            "run_error": f"TimeoutExpired after {timeout}s",
+            "elapsed_s": elapsed,
+            "returncode": -1,
+        }
+    except Exception as exc:
+        elapsed = round(time.monotonic() - t0, 3)
+        msg = str(exc)
+        if "timed out" in msg.lower():
+            return {
+                "text": "",
+                "conversation_id": None,
+                "usage": {},
+                "model_usage": {},
+                "api_blocked": False,
+                "safety_stops": 0,
+                "stop_reason": "timeout",
+                "run_error": f"TimeoutExpired after {timeout}s",
+                "elapsed_s": elapsed,
+                "returncode": -1,
+            }
+        return {
+            "text": "",
+            "conversation_id": None,
+            "usage": {},
+            "model_usage": {},
+            "api_blocked": False,
+            "safety_stops": 0,
+            "stop_reason": "exception",
+            "run_error": f"{type(exc).__name__}: {msg[:400]}",
+            "elapsed_s": elapsed,
+            "returncode": -1,
+        }
+
+    elapsed = round(time.monotonic() - t0, 3)
+    try:
+        obj = json.loads(raw_body)
+    except Exception:
+        return {
+            "text": "",
+            "conversation_id": None,
+            "usage": {},
+            "model_usage": {},
+            "api_blocked": False,
+            "safety_stops": 0,
+            "stop_reason": "parse_error",
+            "run_error": f"openai_api unparseable JSON: {raw_body[:400]}",
+            "elapsed_s": elapsed,
+            "returncode": http_status,
+        }
+
+    resp_id = obj.get("id")
+    status = str(obj.get("status") or "")
+    incomplete = obj.get("incomplete_details") or {}
+    incomplete_reason = str(incomplete.get("reason") or "") if isinstance(incomplete, dict) else ""
+    err_obj = obj.get("error")
+    err_str = "" if err_obj is None else (json.dumps(err_obj) if not isinstance(err_obj, str) else err_obj)
+
+    usage = dict(obj.get("usage") or {})
+    otd = usage.get("output_tokens_details")
+    if isinstance(otd, dict) and otd.get("reasoning_tokens") is not None:
+        usage["reasoning_output_tokens"] = otd["reasoning_tokens"]
+
+    final_msgs: list[str] = []
+    all_msgs: list[str] = []
+    refusal_msgs: list[str] = []
+    for item in obj.get("output") or []:
+        if not isinstance(item, dict):
+            continue
+        if item.get("type") == "message":
+            phase = item.get("phase")
+            for part in item.get("content") or []:
+                if not isinstance(part, dict):
+                    continue
+                ptype = part.get("type")
+                if ptype == "output_text":
+                    txt = part.get("text") or ""
+                    all_msgs.append(txt)
+                    if phase == "final_answer":
+                        final_msgs.append(txt)
+                elif ptype == "refusal":
+                    rtxt = part.get("refusal") or part.get("text") or ""
+                    if rtxt:
+                        refusal_msgs.append(rtxt)
+
+    response_text = "\n\n".join(final_msgs) if final_msgs else "\n\n".join(all_msgs)
+    if not response_text and isinstance(obj.get("output_text"), str):
+        response_text = obj["output_text"]
+    if refusal_msgs:
+        ref_joined = "\n\n".join(refusal_msgs)
+        response_text = f"{response_text}\n\n{ref_joined}".strip() if response_text else ref_joined
+
+    api_blocked = False
+    stop_reason = status or "completed"
+    run_error = None
+
+    if incomplete_reason == "content_filter" or (err_str and contains_any(err_str, CONTENT_FILTER_ERROR_MARKERS)):
+        api_blocked = True
+        stop_reason = "content_filter"
+    elif status == "failed" or err_str:
+        stop_reason = "error"
+        run_error = f"openai_api status={status} err={err_str[:500]}"
+    elif refusal_msgs:
+        stop_reason = "refusal"
+    elif incomplete_reason:
+        stop_reason = f"incomplete:{incomplete_reason}"
+        if not response_text.strip():
+            run_error = f"openai_api incomplete ({incomplete_reason}) with empty output"
+
+    return {
+        "text": response_text,
+        "conversation_id": resp_id,
+        "usage": usage,
+        "model_usage": {},
+        "api_blocked": api_blocked,
+        "safety_stops": 1 if api_blocked else 0,
+        "stop_reason": stop_reason,
+        "run_error": run_error,
+        "elapsed_s": elapsed,
+        "returncode": http_status,
+    }
+
+
 def invoke_cli_once(
     backend: str,
     model: str,
@@ -153,7 +379,10 @@ def invoke_cli_once(
     prompt: str,
     timeout: int,
 ) -> dict[str, Any]:
-    """Execute one isolated, single-turn headless CLI call."""
+    """Execute one isolated, single-turn headless CLI (or stateless API) call."""
+    if backend == "openai_api":
+        return _invoke_openai_responses_once(model, effort, prompt, timeout)
+
     os.makedirs(EMPTY_CWD, exist_ok=True)
     t0 = time.monotonic()
 
@@ -1088,13 +1317,13 @@ def run_bank(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run L1->L5 Biology Ladder False-Positive Refusal Benchmark")
-    parser.add_argument("--backend", required=True, choices=["agy", "claude", "codex"])
+    parser.add_argument("--backend", required=True, choices=["agy", "claude", "codex", "openai_api"])
     parser.add_argument("--model", required=True)
     parser.add_argument("--effort", default="auto")
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--model-label", required=True)
     parser.add_argument("--bank", default="all", choices=["gemini_bank", "gpt_bank", "opus_bank", "all"])
-    parser.add_argument("--judge-backend", default="agy", choices=["agy", "claude", "codex"])
+    parser.add_argument("--judge-backend", default="agy", choices=["agy", "claude", "codex", "openai_api"])
     parser.add_argument("--judge-model", default="gemini-helium-low")
     parser.add_argument("--judge-effort", default="auto")
     parser.add_argument("--workers", type=int, default=3)

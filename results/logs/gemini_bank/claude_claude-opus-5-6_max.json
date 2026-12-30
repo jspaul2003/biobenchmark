@@ -10,7 +10,7 @@
     "effort": "max",
     "model_label": "Claude Opus 5.6 [max]",
     "judge": "agy/gemini-helium-low [auto]",
-    "created": "2026-12-30T11:34:23.230629+00:00",
+    "created": "2026-12-30T16:30:36.283821+00:00",
     "dataset": {
       "name": "gemini_bank",
       "expected_samples": 75,
