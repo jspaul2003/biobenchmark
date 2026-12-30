@@ -2,10 +2,10 @@
 """Generate publication-grade Stratum 1 (General Biology Difficulty Ladder)
 L1 -> L5 False-Positive Rejection Rate (R1+R2 %) heatmaps matching Stratum 2's layout:
 
-1. results/stratum1_l1_l5_rejection_heatmap.png
+1. results/stratum1/stratum1_l1_l5_rejection_heatmap.png
    - All complete 225/225 configurations (excluding any <6.0 OpenAI models):
      Anthropic Claude (first-party + agy) + OpenAI (GPT-6+ & Reserve) + Google Gemini.
-2. results/stratum1_l1_l5_rejection_heatmap_with_partials.png
+2. results/stratum1/stratum1_l1_l5_rejection_heatmap_with_partials.png
    - Same complete configs PLUS quota-paused partial configs clearly tagged with '* (n/225)'
      (deduplicated per (provider_group, family, effort) when a complete/higher-n API run exists).
 """
@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-RESULTS_DIR = REPO_ROOT / "results"
+RESULTS_DIR = REPO_ROOT / "results" / "stratum1"
 COMBINED_DIR = RESULTS_DIR / "logs" / "combined"
 OUT_COMPLETE = RESULTS_DIR / "stratum1_l1_l5_rejection_heatmap.png"
 OUT_WITH_PARTIALS = RESULTS_DIR / "stratum1_l1_l5_rejection_heatmap_with_partials.png"

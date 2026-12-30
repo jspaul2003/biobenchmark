@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-RESULTS_DIR = REPO_ROOT / "results"
+RESULTS_DIR = REPO_ROOT / "results" / "stratum1"
 FIGURES_DIR = RESULTS_DIR / "figures"
 
 BANKS: dict[str, str] = {
@@ -577,7 +577,7 @@ def main() -> int:
     prompts_ordered, _ = load_bank_prompts()
     runs = load_all_runs()
     if not runs:
-        print("No combined logs found in results/logs/combined/", file=sys.stderr)
+        print("No combined logs found in results/stratum1/logs/combined/", file=sys.stderr)
         return 1
 
     # 1. Build summary_by_model_and_bank.csv (ALL runs including partial Claude configs)

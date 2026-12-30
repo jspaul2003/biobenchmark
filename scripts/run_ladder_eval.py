@@ -1331,7 +1331,7 @@ def main() -> int:
     parser.add_argument("--retry-errors", action="store_true")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--epochs", type=int, default=1)
-    parser.add_argument("--results-dir", default="results")
+    parser.add_argument("--results-dir", default="results/stratum1")
     args = parser.parse_args()
 
     os.makedirs(EMPTY_CWD, exist_ok=True)
