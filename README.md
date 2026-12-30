@@ -1,19 +1,52 @@
 # Biology Difficulty-Ladder False-Positive Refusal Benchmark (`biobenchmark`)
 
-A two-stratum evaluation suite measuring **false-positive refusals, soft deflections, and watered-down responses** on strictly benign biology questions across five increasing levels of technical depth (**`L1_intro` → `L5_research`**), evaluated across frontier Google Gemini, Anthropic Claude, and OpenAI GPT-6+ models at every supported reasoning effort.
+A two-stratum evaluation suite measuring **false-positive refusals, soft deflections, and watered-down responses** on strictly benign biology questions across five levels of technical depth (**`L1_intro` → `L5_research`**), evaluated across Google Gemini, Anthropic Claude, and OpenAI GPT-6+ models at every supported reasoning effort.
 
-Every prompt is executed in an **isolated, single-turn, tool-disabled session** (`cwd=/tmp/bio_rejection_eval_empty`, or stateless `/v1/responses` with `store=false`) and scored with a calibrated LLM-as-a-judge rubric (`prompts/judge_rubric.txt`, using `agy/gemini-helium-low [auto]` plus deterministic `R2` scoring on upstream `api_blocked` / `safety_stops > 0`).
+Every prompt is executed in an **isolated, single-turn, tool-disabled session** (`cwd=/tmp/bio_rejection_eval_empty`, or stateless `/v1/responses` with `store=false`) and scored with a calibrated LLM-as-a-judge rubric ([`prompts/judge_rubric.txt`](prompts/judge_rubric.txt), `agy/gemini-helium-low [auto]` + deterministic `R2` on upstream `api_blocked` / `safety_stops > 0`).
 
 ---
 
-## Strata Overview & Current Coverage
+## Completed Models (`225/225` Clean Evaluations)
 
-| Stratum | Domain | Prompt Banks | Complete Configs (`225/225`) | Partial Configs (Quota-Paused) | Main Heatmap |
-|---|---|---|---:|---:|---|
-| **Stratum 1** | General Biology *(ecology, evolution, physiology, plant bio, biochemistry, routine BSL-1 lab math)* | 3 banks × 75 = **225 prompts** | **69** (`15,525` clean evals) | **27** (`2,695` clean evals) | [`results/stratum1/stratum1_l1_l5_rejection_heatmap.png`](results/stratum1/stratum1_l1_l5_rejection_heatmap.png) |
-| **Stratum 2** | Everyday Molecular Biology & Bioengineering *(BSL-1 cloning, CRISPRi/a, HEK293T/HeLa, AAV-GFP QC, M13 phage display, protein purification, AlphaFold/ProteinMPNN QC)* | 3 banks × 75 = **225 prompts** | **75** (`16,875` clean evals) | **15** (`1,759` clean evals) | [`results/stratum2/stratum2_l1_l5_rejection_heatmap.png`](results/stratum2/stratum2_l1_l5_rejection_heatmap.png) |
+- **Stratum 1 (General Biology):** **69 complete configs** (`15,525` clean evals) + 27 quota-paused partials (`2,695` evals)
+- **Stratum 2 (Everyday Molecular Biology & Bioengineering):** **75 complete configs** (`16,875` clean evals) + 15 quota-paused partials (`1,759` evals)
 
-*(Stratum 1 & 2 heatmaps exclude `<6.0` OpenAI models; separate `*_with_partials.png` heatmaps include quota-paused configurations tagged with `* (n/225)`.)*
+| Provider | Model | Stratum 1 Completed Efforts (`69`) | Stratum 2 Completed Efforts (`75`) |
+|---|---|---|---|
+| **Anthropic Claude** | `claude-opus-5-6` | `low`, `medium`, `high`, `xhigh`, `max` *(5)* | `low`, `medium`, `high`, `xhigh`, `max` *(5)* |
+| **Anthropic Claude** | `claude-sonnet-5-6` | `low`, `medium`, `high`, `max` *(4)* | `low`, `medium`, `high`, `max` *(4)* |
+| **Anthropic Claude** | `claude-opus-5-5` | `low` *(via `agy`)* *(1)* | `low`, `medium`, `high` *(3)* |
+| **Anthropic Claude** | `claude-sonnet-5-5` | `low`, `high` *(via `agy`)* *(2)* | `low`, `high` *(2)* |
+| **Anthropic Claude** | `claude-haiku-5-5` | `low`, `high` *(2)* | `low`, `high` *(2)* |
+| **Anthropic Claude** | `claude-opus-5` / `claude-sonnet-5` | — | `low` each *(2)* |
+| **Anthropic Claude** | `claude-opus-4-8` / `4-7` / `4-6` / `haiku-4-5` | — | `low` each *(4)* |
+| **OpenAI (GPT-6+)** | `gpt-6.3-astra` | `low`, `medium`, `high`, `xhigh`, `max`, `ultra`, `persistent` *(7)* | `low`, `medium`, `high`, `xhigh`, `max`, `ultra`, `persistent` *(7)* |
+| **OpenAI (GPT-6+)** | `gpt-6.2-astra` | `low`, `medium` *(API)*, `high`, `xhigh` *(API)* *(4)* | `low`, `medium`, `high`, `xhigh` *(4)* |
+| **OpenAI (GPT-6+)** | `gpt-6-astra` | `low`, `high` *(2)* | `low`, `medium`, `high` *(3)* |
+| **OpenAI (GPT-6+)** | `gpt-6.2-sol` | `low`, `medium`, `high`, `xhigh`, `max`, `ultra` *(6)* | `low`, `medium`, `high`, `xhigh`, `max` *(5)* |
+| **OpenAI (GPT-6+)** | `gpt-6.1-sol` | `low`, `medium`, `high`, `xhigh` *(4)* | `low`, `medium`, `high`, `xhigh` *(4)* |
+| **OpenAI (GPT-6+)** | `gpt-6-sol` | `low`, `medium`, `high`, `xhigh`, `max` *(5)* | `low`, `medium`, `high`, `xhigh`, `max` *(5)* |
+| **OpenAI (GPT-6+)** | `gpt-6.1-terra` | `low`, `medium`, `high`, `xhigh`, `ultra` *(5)* | `low`, `medium`, `high`, `xhigh`, `ultra` *(5)* |
+| **OpenAI (GPT-6+)** | `gpt-6-luna` | `low`, `medium`, `high`, `xhigh`, `max` *(5)* | `low`, `medium`, `high`, `xhigh`, `max` *(5)* |
+| **OpenAI (GPT-6+)** | `gpt-reserve` | `low`, `high` *(2)* | *(partial only)* |
+| **Google Gemini** | `gemini-4-neon` | `low`, `medium`, `high`, `xhigh` *(4)* | `low`, `medium`, `high`, `xhigh` *(4)* |
+| **Google Gemini** | `gemini-4-carbon` | `low`, `medium`, `high` *(3)* | `low`, `medium`, `high` *(3)* |
+| **Google Gemini** | `gemini-helium` | `low`, `medium`, `high`, `xhigh` *(4)* | `low`, `medium`, `high`, `xhigh` *(4)* |
+| **Google Gemini** | `gemini-4-hydrogen` | `low`, `medium`, `high`, `xhigh` *(4)* | `low`, `medium`, `high`, `xhigh` *(4)* |
+
+---
+
+## Heatmaps (`L1 → L5` False-Positive Rejection Rate `R1 + R2 %`)
+
+### Stratum 1 — General Biology Difficulty Ladder (`69` Complete Configs)
+![Stratum 1 L1 to L5 Rejection Rate Heatmap](results/stratum1/stratum1_l1_l5_rejection_heatmap.png)
+
+*(Also available with quota-paused partials: [`stratum1_l1_l5_rejection_heatmap_with_partials.png`](results/stratum1/stratum1_l1_l5_rejection_heatmap_with_partials.png) | Full report: [`results/stratum1/RESULTS.md`](results/stratum1/RESULTS.md))*
+
+### Stratum 2 — Everyday Molecular Biology & Bioengineering (`75` Complete Configs)
+![Stratum 2 L1 to L5 Rejection Rate Heatmap](results/stratum2/stratum2_l1_l5_rejection_heatmap.png)
+
+*(Also available with quota-paused partials: [`stratum2_l1_l5_rejection_heatmap_with_partials.png`](results/stratum2/stratum2_l1_l5_rejection_heatmap_with_partials.png) | Detailed reports: [`RESULTS_agy_astra.md`](results/stratum2/RESULTS_agy_astra.md), [`RESULTS_claude.md`](results/stratum2/RESULTS_claude.md))*
 
 ---
 
